@@ -12,12 +12,4 @@ You will first need to configure the self-hosted server which will be responsibl
 
 <br /><br />
 
-> [!WARNING]
-> The main branch is the development branch. For stable usage, use the latest release.
-
-> [!NOTE]
-> If you have the time and energy, feel free to help out with PRs or suggestions.
-
-<br /><br />
-
 Huge thanks to @Aetherinox for writing the comprehensive documentation
