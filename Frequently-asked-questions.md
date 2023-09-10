@@ -10,7 +10,6 @@ Some users may be running [Portainer](https://www.portainer.io/), which allows y
 
 <br />
 
-Huge thanks to @Aetherinox for writing the comprehensive documentation
 ---
 
 <br />
@@ -125,6 +124,8 @@ The `.obsidian` plugin folder and docker `.env` file may be hidden. You can conf
 The plugin and self-hosted server are dead simple. No data is collected. You can even run your sync server on the local network without access to the internet. All vault data is stored behind an encrypted password and inside a database file.
 
 <br />
+
+Huge thanks to @Aetherinox for writing the comprehensive documentation
 
 ---
 
