@@ -2,9 +2,9 @@
 
 ### Where Are Files Stored?
 This depends on how you've configured obsidian sync server to run. 
-If you installed this project using [Install with Docker-compose](#Docker-Compose-Option-1), and specified the environment variable `DATA_DIR`, then the files should exist in the same folder you specified the variable to use. By default, vault files are placed in the folder `obi-sync`.
+If you installed this project using [Install with Docker-compose](https://github.com/acheong08/obi-sync/wiki/Server-Installation#docker-compose-option-1), and specified the environment variable `DATA_DIR`, then the files should exist in the same folder you specified the variable to use. By default, vault files are placed in the folder `obi-sync`.
 
-If you installed this project using [Install with Docker](#Docker-Option-2) or did not specify a variable for `DATA_DIR`, then the files are typically stored in `/var/lib/docker/*`
+If you installed this project using [Install with Docker](https://github.com/acheong08/obi-sync/wiki/Server-Installation#docker-option-2) or did not specify a variable for `DATA_DIR`, then the files are typically stored in `/var/lib/docker/*`
 
 Some users may be running [Portainer](https://www.portainer.io/), which allows you to view your docker containers and volumes within a graphical user interface. Login to the portainer web admin panel and under `Volumes`, find out which volume is assigned to `obsidian_sync`, and copy the value `Mount path`. Open your File Explorer and go to that location to view your vault files.
 
@@ -83,11 +83,11 @@ You can also visit the [Package Release](https://github.com/acheong08/obi-sync/p
 <br />
 
 ### Docker-compose.yml vs .Env File
-In the section above titled [Install with Docker-compose](#Docker-Compose-Option-1), there are two ways to install obi-sync using `docker-compose`.
+In the section above titled [Install with Docker-compose](https://github.com/acheong08/obi-sync/wiki/Server-Installation#docker-compose-option-1), there are two ways to install obi-sync using `docker-compose`.
 1. Single `docker-compose.yml` file
-   - See [DOCKER-COMPOSE.YML ONLY](#-docker-composeyml-only)
+   - See [DOCKER-COMPOSE.YML ONLY](https://github.com/acheong08/obi-sync/wiki/Server-Installation#-docker-composeyml-only)
 3. `docker-compose.yml` and `.env` file
-   - See [DOCKER-COMPOSE.YML + .ENV](#-docker-composeyml--env)
+   - See [DOCKER-COMPOSE.YML + .ENV](https://github.com/acheong08/obi-sync/wiki/Server-Installation#-docker-composeyml--env)
 
 #### 🟢 Single `docker-compose.yml` File
 This method involves creating a single `docker-compose.yml` file which will hold all of your settings for this project. 
