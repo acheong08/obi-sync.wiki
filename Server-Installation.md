@@ -212,54 +212,27 @@ map $http_upgrade $connection_upgrade {
         default upgrade;
         '' close;
 }
-
-#
-#   Obsidian Sync
-#
-#   defined within the obi-sync plugin for Obsidian so that Obsidian and
-#   the self-hosted server can sync files.
-#
-
-    server
-    {
-        listen 443 ssl http2;
-        listen [::]:443 ssl http2;
-        listen 80;
-        listen [::]:80;
-
-        server_name         	www.api.domain.com api.domain.com;
-
-        location /
-        {
-            proxy_http_version  1.1;
-            proxy_set_header    Upgrade $http_upgrade;
-            proxy_set_header    Connection $connection_upgrade;
-            proxy_set_header    Host $host;
-            proxy_pass          http://127.0.0.1:3000/;
-        }
-
-    }
-
-#
-#   Obsidian Publish
-#
-#   used for viewing published Obsidian .md files on a webserver.
-#
-
-    server
-    {
-        listen 443 ssl http2;
-        listen [::]:443 ssl http2;
-        listen 80;
-        listen [::]:80;
-
-        server_name         	www.publish.domain.com publish.domain.com;
-
-        location /
-        {
-            proxy_pass     	http://127.0.0.1:3000/published/;
-        }
-    }
+server {
+	listen 80;
+	listen [::]:80;
+	location / {
+		proxy_http_version 1.1;
+            	proxy_set_header Upgrade $http_upgrade;
+            	proxy_set_header Connection $connection_upgrade;
+           	proxy_set_header Host $host;
+		proxy_pass http://127.0.0.1:3000/;
+	}
+	server_name <your domain name>; # e.g. api.obsidian.md
+}
+# This is for obsidian publish (Optional)
+server {
+	listen 80;
+	listen [::]:80;
+	location / {
+		proxy_pass http://127.0.0.1:3000/published/;
+	}
+	server_name <another domain name>; # e.g. publish.obsidian.md
+}
 ```
 <br />
 
